@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Max Verstappen – Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #e10600;
+      --gold: #ffd700;
+      --dark: #0a0a0a;
+      --carbon: #111;
+      --mid: #1a1a1a;
+      --light: #f0f0f0;
+      --muted: #888;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--light);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* === HEADER === */
+    header {
+      background: linear-gradient(135deg, #0a0a0a 60%, #1a0000);
+      border-bottom: 3px solid var(--red);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .logo span { color: var(--gold); }
+
+    nav a {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 2px;
+      margin-left: 28px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    /* === HERO === */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--carbon);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(225,6,0,0.18) 0%, transparent 65%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 28px,
+          rgba(255,255,255,0.025) 28px,
+          rgba(255,255,255,0.025) 29px
+        );
+    }
+    .number-bg {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 30vw;
+      font-weight: 900;
+      color: rgba(225,6,0,0.06);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px 60px;
+      max-width: 700px;
+    }
+    .driver-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--red);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    h1 .last { color: var(--red); }
+    .tagline {
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+    .hero-img-wrap {
+      position: absolute;
+      right: 60px;
+      bottom: 0;
+      height: 480px;
+      z-index: 3;
+    }
+    .hero-img-wrap img {
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 40px rgba(225,6,0,0.35));
+    }
+
+    /* === STATS BAR === */
+    .stats-bar {
+      background: var(--red);
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 14px 40px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* === SECTIONS === */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    p { margin-bottom: 18px; color: #ccc; }
+    strong { color: #fff; font-weight: 700; }
+    em { color: var(--gold); font-style: italic; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero-img-wrap { display: none; }
+      .hero-content { padding: 40px 24px; }
+      nav a { margin-left: 14px; font-size: 0.65rem; }
+    }
+
+    /* === QUOTE === */
+    .quote-block {
+      border-left: 4px solid var(--red);
+      background: var(--mid);
+      padding: 24px 30px;
+      margin: 30px 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      color: #fff;
+      font-style: italic;
+    }
+    .quote-block cite { display: block; margin-top: 10px; color: var(--muted); font-size: 0.75rem; font-style: normal; }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #1f1f1f;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    footer span { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">F1 <span>★</span> Legends</div>
+  <nav>
+    <a href="inicio.html" class="active">Inicio</a>
+    <a href="logros.html">Logros</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="number-bg">1</div>
+  <div class="hero-content">
+    <div class="driver-number">🏎️ Piloto #1 · Red Bull Racing</div>
+    <h1>Max <span class="last">Verstappen</span></h1>
+    <div class="tagline">Campeón del Mundo × 4</div>
+    <p style="color:#aaa; max-width:480px; font-size:1rem;">
+      El piloto más dominante de la era moderna de la Fórmula 1. Veloz, agresivo y sin igual.
+    </p>
+  </div>
+  <div class="hero-img-wrap">
+    <img
+      src="c:\Users\agust\Downloads\cd409772e8e8cc0b3ee4d3533ac7658c.jpg"
+      alt="Max Verstappen"
+    />
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">4</span>
+    <span class="stat-label">Campeonatos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">62+</span>
+    <span class="stat-label">Victorias</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">103+</span>
+    <span class="stat-label">Podios</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">40+</span>
+    <span class="stat-label">Poles</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1997</span>
+    <span class="stat-label">Año de nacimiento</span>
+  </div>
+</div>
+
+<section>
+  <div class="two-col">
+    <div>
+      <h2>¿Quién es?</h2>
+      <p>
+        <strong>Max Emilian Verstappen</strong> nació el 30 de septiembre de 1997 en <em>Hasselt, Bélgica</em>, hijo del ex piloto de Fórmula 1 Jos Verstappen. Desde pequeño respiró motores, compitiendo en karting desde los 4 años. Su apellido ya era conocido en los paddocks mucho antes de que él mismo pisara un monoplaza de F1.
+      </p>
+      <p>
+        Debutó en la <strong>Fórmula 1</strong> a los 17 años con Toro Rosso en 2015, convirtiéndose en el piloto más joven en competir en la categoría. Su talento era tan evidente que a mitad de 2016 fue promovido al equipo principal <em>Red Bull Racing</em>, donde ganó su primera carrera en el debut mismo en España.
+      </p>
+    </div>
+    <div>
+      <h2>Su camino</h2>
+      <p>
+        Durante varios años, Verstappen fue una <strong>fuerza constante en la parrilla</strong>, ganando carreras espectaculares pero luchando por un auto que pudiera competir por el título. Ese momento llegó en 2021 con la llegada del <em>RB16B</em>, cuando protagonizó una de las luchas por el campeonato más emocionantes de la historia contra Lewis Hamilton.
+      </p>
+      <p>
+        A partir de 2022, con el nuevo reglamento técnico y el <strong>Red Bull RB18</strong>, comenzó una <em>era de dominación absoluta</em>: cuatro títulos consecutivos (2021, 2022, 2023, 2024) y récords que parecían imposibles de quebrar.
+      </p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    "Nunca he conducido un coche que vaya demasiado rápido para mí."
+    <cite>— Max Verstappen</cite>
+  </div>
+</section>
+
+<footer>
+  Trabajo Práctico HTML · F1 Legends &nbsp;|&nbsp; <span>Max Verstappen</span> Biografía Interactiva
+</footer>
+
+</body>
+</html>

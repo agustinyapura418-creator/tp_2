@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Max Verstappen – Logros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #e10600;
+      --gold: #ffd700;
+      --dark: #0a0a0a;
+      --carbon: #111;
+      --mid: #1a1a1a;
+      --light: #f0f0f0;
+      --muted: #888;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--light);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0a0a0a 60%, #1a0000);
+      border-bottom: 3px solid var(--red);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .logo span { color: var(--gold); }
+    nav a {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 2px;
+      margin-left: 28px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: linear-gradient(90deg, var(--carbon) 0%, #1a0000 100%);
+      padding: 50px 60px 40px;
+      border-bottom: 1px solid #2a2a2a;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: 'LOGROS';
+      position: absolute;
+      right: 40px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 6rem;
+      font-weight: 900;
+      color: rgba(225,6,0,0.06);
+      letter-spacing: 10px;
+      pointer-events: none;
+    }
+    .page-hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .page-hero h1 span { color: var(--red); }
+    .page-hero p { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 28px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    /* ORDERED LIST */
+    .logros-list {
+      list-style: none;
+      counter-reset: logros;
+      margin-bottom: 60px;
+    }
+    .logros-list li {
+      counter-increment: logros;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid #1e1e1e;
+      color: #ccc;
+    }
+    .logros-list li::before {
+      content: counter(logros, decimal-leading-zero);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--red);
+      min-width: 42px;
+      line-height: 1.3;
+    }
+    .logros-list li strong { color: #fff; display: block; font-size: 1.05rem; }
+    .logros-list li em { color: var(--gold); font-style: italic; font-size: 0.9rem; }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 60px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    thead tr {
+      background: var(--red);
+    }
+    thead th {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      text-align: left;
+      color: #fff;
+    }
+    tbody tr {
+      border-bottom: 1px solid #1e1e1e;
+      transition: background 0.15s;
+    }
+    tbody tr:hover { background: #161616; }
+    tbody td {
+      padding: 14px 20px;
+      color: #ccc;
+      vertical-align: top;
+    }
+    tbody td:first-child {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(225,6,0,0.15);
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-size: 0.7rem;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-top: 6px;
+    }
+
+    /* EXPLICATIVO */
+    .parrafo-logros {
+      background: var(--mid);
+      border-left: 4px solid var(--gold);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      border-radius: 0 4px 4px 0;
+    }
+    .parrafo-logros p { color: #bbb; margin: 0; }
+    .parrafo-logros strong { color: #fff; }
+    .parrafo-logros em { color: var(--gold); font-style: italic; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #1f1f1f;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    footer span { color: var(--red); }
+
+    @media (max-width: 600px) {
+      .page-hero { padding: 36px 24px; }
+      main { padding: 36px 20px; }
+      nav a { margin-left: 12px; font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">F1 <span>★</span> Legends</div>
+  <nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="logros.html" class="active">Logros</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <h1>Logros de <span>Max Verstappen</span></h1>
+  <p>Una carrera marcada por récords, dominación y velocidad pura.</p>
+</div>
+
+<main>
+
+  <!-- LISTA ORDENADA -->
+  <h2>🏆 Hitos más importantes</h2>
+  <ol class="logros-list">
+    <li>
+      <div>
+        <strong>Primer victoria en F1 – GP España 2016</strong>
+        Con solo 18 años, Verstappen ganó en su debut con Red Bull. <em>El debutante más joven en ganar una carrera de F1.</em>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Campeón del Mundo 2021</strong>
+        Un título dramático decidido en la última vuelta del último Gran Premio en Abu Dhabi. <em>La conquista más esperada del paddock.</em>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Campeón del Mundo 2022</strong>
+        Dominación total con el Red Bull RB18. <em>15 victorias en una sola temporada, récord histórico en ese momento.</em>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Campeón del Mundo 2023 – Temporada perfecta</strong>
+        <strong>19 victorias en 22 carreras</strong> — el registro más alto jamás logrado en una temporada de F1. <em>Absolutamente inalcanzable.</em>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Campeón del Mundo 2024</strong>
+        Cuarto campeonato consecutivo, igualando en número a Sebastian Vettel y acercándose a los grandes de la historia. <em>Una era que lleva su nombre.</em>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Récord de victorias consecutivas (2023)</strong>
+        10 triunfos seguidos en una misma temporada, superando marcas de Vettel (2013). <em>Imparable.</em>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Piloto más joven en debutar en F1</strong>
+        Debutó con 17 años y 166 días en el GP de Australia 2015 con Toro Rosso. <em>Un récord que sigue vigente.</em>
+      </div>
+    </li>
+  </ol>
+
+  <!-- TABLA -->
+  <h2>📅 Tabla de Logros Clave</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Año</th>
+          <th>Logro</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2016</td>
+          <td>Primera victoria en F1<div class="badge">Récord histórico</div></td>
+          <td>Gana el GP de España en su primer carrera con Red Bull Racing. Se convierte en el ganador más joven de la historia de la Fórmula 1, con 18 años y 228 días.</td>
+        </tr>
+        <tr>
+          <td>2021</td>
+          <td>Primer Campeonato del Mundo<div class="badge">Campeón</div></td>
+          <td>Supera a Lewis Hamilton en la última vuelta del GP de Abu Dhabi. Un final de temporada que el mundo del motor no olvidará jamás. 10 victorias, 18 podios en la temporada.</td>
+        </tr>
+        <tr>
+          <td>2023</td>
+          <td>Temporada perfecta — 19 victorias<div class="badge">Récord absoluto</div></td>
+          <td>Gana 19 de las 22 carreras del campeonato, incluyendo 10 victorias consecutivas. Supera todos los récords de victorias en una temporada establecidos por Vettel y Schumacher.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PÁRRAFO EXPLICATIVO -->
+  <h2>📝 Contexto de su dominación</h2>
+  <div class="parrafo-logros">
+    <p>
+      Lo que hace <strong>extraordinaria la carrera de Max Verstappen</strong> no es solo la cantidad de títulos obtenidos, sino la manera en que los consiguió. En 2023 protagonizó <em>la temporada más dominante en la historia de la Fórmula 1 moderna</em>: 19 victorias, 10 consecutivas y puntos en prácticamente cada carrera. <strong>Nadie en la historia del deporte motor había logrado algo similar</strong> bajo el reglamento híbrido de la F1. Su habilidad para manejar neumáticos, gestionar carreras en condiciones variantes y su agresividad controlada bajo presión lo convierten en un piloto de <em>otra categoría</em>.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  Trabajo Práctico HTML · F1 Legends &nbsp;|&nbsp; <span>Max Verstappen</span> Biografía Interactiva
+</footer>
+
+</body>
+</html>
